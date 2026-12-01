@@ -1,0 +1,121 @@
+# ==========================================
+# LexiSME - Git Ignore Configuration
+# ==========================================
+
+# ------------------------------------------
+# Environment Variables & Secrets
+# ------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+secrets/
+*.pem
+*.key
+
+# ------------------------------------------
+# Python Bytecode & Cache
+# ------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ------------------------------------------
+# Python Virtual Environments
+# ------------------------------------------
+.venv/
+venv/
+env/
+
+# ------------------------------------------
+# Python Build & Distribution
+# ------------------------------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ------------------------------------------
+# Python Development Tools
+# ------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ------------------------------------------
+# Node.js & Frontend
+# ------------------------------------------
+node_modules/
+.next/
+out/
+.turbo/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ------------------------------------------
+# IDE & Editors
+# ------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ------------------------------------------
+# Operating System
+# ------------------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ------------------------------------------
+# Logs & Temporary Files
+# ------------------------------------------
+logs/
+*.log
+tmp/
+temp/
+
+# ------------------------------------------
+# LexiSME - Legal Data
+# ------------------------------------------
+/data/raw/*
+!/data/raw/.gitkeep
+!/data/raw/README.md
+
+/data/processed/*
+!/data/processed/.gitkeep
+!/data/processed/README.md
+
+# ------------------------------------------
+# AI Evaluation Artifacts
+# ------------------------------------------
+/evaluation/reports/*
+!/evaluation/reports/.gitkeep
+!/evaluation/reports/README.md
+
+# ------------------------------------------
+# Local Model Artifacts
+# ------------------------------------------
+/artifacts/
+*.safetensors
+*.onnx
+*.gguf
+
+# ------------------------------------------
+# Local Database Files
+# ------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
