@@ -1,0 +1,64 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Evidence-based Vietnamese legal assistant for SMEs"
+requires-python = ">=3.13"
+dependencies = []
+
+# ------------------------------------------
+# Build System
+# ------------------------------------------
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lexisme"]
+
+# ------------------------------------------
+# Development Dependencies
+# ------------------------------------------
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+# ------------------------------------------
+# Ruff - Linter & Formatter
+# ------------------------------------------
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+# ------------------------------------------
+# Pytest
+# ------------------------------------------
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+    "integration: tests requiring external components",
+    "live: tests requiring live external services",
+]
